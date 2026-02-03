@@ -1,0 +1,67 @@
+#container{
+    border: solid 5px black;
+    width: 700px;
+    height: 700px;
+    margin: auto;
+    margin-top: 100px;
+    background: linear-gradient(#f69d3c, #3f87a6);
+    position: relative;
+
+}
+#c_montaña{
+    position: absolute;
+    width: 700px;
+    height: 700px;
+}
+img{
+    width: 100%;
+}
+#sol{
+    /* position: absolute;
+    width: 150px;
+    bottom: 0%;
+    left: 0%;
+    z-index: 1; */
+    position: absolute;
+        width: 150px;
+        left: 38%;
+        top: 100%;
+        z-index: 0;
+  /* transform: translate(-50%, 50%); */
+    /* animation: 
+        mov_lado 10s linear infinite,
+        mov_vertical 10s linear infinite; */
+
+}
+#lua{
+    position: absolute;
+    width: 100px;
+    bottom: 3%;
+    left: 4%;
+    z-index: 2;
+}
+#montaña{
+    position: absolute;
+    z-index: 3;
+}
+
+#c_sol{
+    width: 700px;
+    height: 400px;
+    position: absolute;
+    top: 0%;
+  left: 0%;
+}
+
+
+
+.elipse-visual {
+  position: absolute;
+  width: 300px;   /* 2a */
+  height: 150px;  /* 2b */
+  border: 1px dashed rgba(255,255,255,0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+}

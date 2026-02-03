@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- <link rel="stylesheet" href="css/style_com.css">
+    <link rel="stylesheet" href="css/style_px.css">
+    <link rel="stylesheet" href="css/xes.css"> -->
+  </head>
+  <body>
+    <div id="container">
+      <div id="c_montaña">
+        <img id="montaña" src="img/montaña.png" alt="" />
+      </div>
+      <div id="c_lua">
+        <img id="lua" src="img/lua.png" alt="" />
+      </div>
+      <div id="c_sol">
+        <img class="objeto" id="sol" src="img/sol.png" alt="" />
+      </div>
+    </div>
+  </body>
+</html>
+
+<script>
+  const objeto = document.getElementById("sol");
+  const a = 300; // semi-eje horizontal
+  const b = 280; // semi-eje vertical
+
+  const duracion = 6; // segundos por vuelta
+  const fps = 60; // frames por segundo
+  let t = 0;
+
+  function animar() {
+    // incrementar t según la duración para que haga una vuelta en 24s
+    t += (2 * Math.PI) / (duracion * fps);
+
+    const x = a * Math.cos(t);
+    const y = b * Math.sin(t);
+
+    objeto.style.transform = `translate(${x}px, ${y}px)`;
+
+    requestAnimationFrame(animar);
+  }
+
+  animar();
+</script>

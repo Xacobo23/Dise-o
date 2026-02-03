@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Imaxes - Actividade 1</h1>
+    <img 
+        src="paxaro-1024.png" 
+        srcset="paxaro-1024.png 1024w,
+                paxaro-480.png 480w,
+                paxaro-1920.png 1920w" 
+        sizes="(max-width:600px) 100w 50w">
+
+    <h1>Imaxes - Actividade 2</h1>
+    <picture>
+        <source media="(min-width: 480px)" srcset="paxaro-1024.png">
+        <source media="(min-width: 1024px)" srcset="paxaro-1920.png">
+        <img src="paxaro-480.png" alt="a">
+    </picture>
+
+    <h1>Video - Actividade 3</h1>
+    <video width="100%" height="auto" src="video1.mp4" autoplay controls>
+        <source src="video1.mp4" type="video/mp4">
+        <track src="subtitulos.vtt" kind="subtitles" srclang="es" label="Español" default></track>
+    </video>
+    
+</body>
+</html>

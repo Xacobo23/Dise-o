@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Órbita Elíptica JS</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  overflow: hidden;
+}
+
+.orbita {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.objeto {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: red; /* reemplaza con imagen si quieres */
+  border-radius: 50%;
+  transform: translate(0px, 0px);
+}
+
+/* opcional: dibujar la elipse de referencia */
+.elipse-visual {
+  position: absolute;
+  width: 300px;   /* 2a */
+  height: 150px;  /* 2b */
+  border: 1px dashed rgba(255,255,255,0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+}
+</style>
+</head>
+<body>
+<div class="orbita">
+  <div class="elipse-visual"></div>
+  <div class="objeto"></div>
+</div>
+
+<script>
+const objeto = document.querySelector('.objeto');
+const a = 150; // semi-eje horizontal
+const b = 75;  // semi-eje vertical
+
+const duracion = 24; // segundos por vuelta
+const fps = 60; // frames por segundo
+let t = 0;
+
+function animar() {
+  // incrementar t según la duración para que haga una vuelta en 24s
+  t += (2 * Math.PI) / (duracion * fps);
+
+  const x = a * Math.cos(t);
+  const y = b * Math.sin(t);
+
+  objeto.style.transform = `translate(${x}px, ${y}px)`;
+
+  requestAnimationFrame(animar);
+}
+
+animar();
+</script>
+</body>
+</html>

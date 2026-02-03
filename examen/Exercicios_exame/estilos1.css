@@ -1,0 +1,278 @@
+/* --- 1. RESET Y COMPORTAMIENTO GENERAL --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.container {
+    display: grid;
+    grid-template-areas:
+        "a a a a a"
+        "b b b b b"
+        "c c c c d"
+        "e e e e e";
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- 3. HEADER --- */
+header {
+    background-color: #800020;
+    grid-area: a;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    width: 100%;
+
+}
+
+header nav ul {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+header nav {
+    width: 30%;
+    display: flex;
+    align-items: center;
+
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    border-radius: 50%;
+    padding: 5px;
+    margin-right: 10px;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+nav a {
+    font-weight: 500;
+}
+
+/* --- 4. MAIN --- */
+main {
+    grid-area: b;
+    padding: 0 2rem;
+    width: 100%;
+    display: flex;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+}
+
+.intro {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    height: fit-content;
+    width: fit-content;
+}
+
+.intro h2 {
+    margin-bottom: 1rem;
+    color: #800020;
+}
+
+.cards {
+    display: grid;
+    width: 100%;
+    gap: 1em;
+    margin: 1em;
+    grid-template-columns: repeat(auto-fill, 200px );
+
+}
+
+/* ESTILOS DE TARJETA*/
+.card {
+    min-width: 200px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    border-top: 4px solid #800020;
+}
+
+/* "POPULAR" */
+.card-badge {
+    background-color: #ffcc00;
+    color: #800020;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.card-content {
+    padding: 1rem;
+}
+
+/* --- 5. GALERÍA --- */
+.gallery {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 0 2rem;
+    grid-area: c;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 25%);
+    grid-auto-rows: 150px;
+    grid-template-areas:
+        "a b c d"
+        "a a f g"
+        "a a d g"
+    ;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* --- 6. ASIDE (EVENTOS) --- */
+aside {
+    background-color: #333;
+    color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    height: fit-content;
+    grid-area: d;
+}
+
+.events-aside h2 {
+    margin-bottom: 1rem;
+    color: #ffcc00;
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.5rem;
+}
+
+.event-item {
+    margin-bottom: 1.5rem;
+}
+
+.event-date {
+    font-size: 0.85rem;
+    color: #ccc;
+    display: block;
+}
+
+.event-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #ffcc00;
+}
+
+a:hover {
+    color: yellow;
+}
+
+.btn-top {
+    width: 20px;
+    position: sticky;
+    bottom: 4%;
+    left: 100%;
+    text-align: center;
+    margin-right: 20px;
+}
+
+/* --- 7. FOOTER --- */
+footer {
+    background-color: #800020;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    grid-area: e;
+}
+
+
+/* --- 8. BOTÓN SUBIR --- */
+.btn-top {
+    background-color: #ffcc00;
+    color: #800020;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    border: 2px solid #800020;
+}
+
+@media (min-width: 992px) {
+    header {
+        position: sticky;
+        top: 0;
+    }
+}
+
+@media (max-width: 992px) {
+    main {
+        flex-direction: column;
+
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 578px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+
+    }
+
+    header nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container {
+        grid-template-areas:
+            "a"
+            "b"
+            "c"
+            "d"
+            "e";
+    }
+    
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Canvas tutorial</title>
+    <script>
+function draw() {
+  const canvas = document.getElementById("tutorial");
+  const ctx = canvas.getContext("2d");
+
+  const width = canvas.width;
+  const height = canvas.height;
+
+  const rect = {
+    x: 50,
+    y: 50,
+    w: 100,
+    h: 100,
+    vx: 7,
+    vy: 7,
+    angle: 0,
+    rotationSpeed:0.5
+  };
+
+  function animar() {
+    // ctx.clearRect(0, 0, width, height);
+
+    // Guardar estado del contexto
+    ctx.save();
+
+    // Mover el origen al centro del rectángulo
+    ctx.translate(rect.x + rect.w / 2, rect.y + rect.h / 2);
+
+    // Rotar
+    ctx.rotate(rect.angle);
+
+    // Dibujar el rectángulo desde el centro
+    ctx.fillStyle = "red";
+    ctx.fillRect(-rect.w / 2, -rect.h / 2, rect.w, rect.h);
+
+    // Restaurar estado
+    ctx.restore();
+
+    // Rebote horizontal
+    if (rect.x + rect.w >= width || rect.x <= 0) {
+      rect.vx *= -1;
+    }
+
+    // Rebote vertical
+    if (rect.y + rect.h >= height || rect.y <= 0) {
+      rect.vy *= -1;
+    }
+
+    rect.x += rect.vx;
+    rect.y += rect.vy;
+    rect.angle += rect.rotationSpeed;
+
+    requestAnimationFrame(animar);
+  }
+
+  animar();
+}
+</script>
+
+    <style type="text/css">
+      canvas {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body onload="draw();">
+    <canvas id="tutorial" width="1891" height="587"></canvas>
+  </body>
+</html>

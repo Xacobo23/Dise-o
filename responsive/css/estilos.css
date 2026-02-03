@@ -1,0 +1,92 @@
+
+/* Pequenos axustes iniciais */
+* {
+  box-sizing: border-box;
+}
+
+h1, h3, h4, p {
+  margin: 0px;
+  padding: 0.5em;
+}
+
+body {
+  background-color: #eaf4fc; /* Fondo lixeiramente azul */
+}
+
+/* Cambiar a cor de letra de certos elementos */
+.azul {
+  color: #0056b3; /* Azul escuro */
+}
+
+/* Contedor xeral */
+.container {
+  font-family: "Bubler One", cursive;
+  margin: 20px auto;
+  width: 90%;
+}
+
+
+.menu_item {
+  padding: 0.5em;
+  display: none;
+}
+
+/* Estilos parte principal */
+main {
+  background-color: #b3d9ff; /* Azul claro */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+main section {
+  width: 100%;
+}
+
+section.main_text {
+  color: #003366;
+  font-weight: bolder;
+  padding: 0.5em;
+  order: 2;
+}
+
+section.images {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+section.images img {
+  height: 100%;
+  width: 100%;
+  
+}
+
+.hidden {
+  display: inline;
+}
+
+section.repaso {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+@media (max-width: 576px) {
+  main{
+    grid-template-columns: 1fr;
+  }
+  section.images {
+    grid-template-columns: 1fr 1fr 1fr 1fr !important;
+  }
+  section.repaso{
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 992px) {
+  section.main_text{
+    order:0 !important;
+  }
+  section.images {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hidden{
+    display: none;
+    background-color: red ;
+  }
+}
